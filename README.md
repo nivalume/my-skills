@@ -7,6 +7,7 @@
 | Skill | 作用 |
 | --- | --- |
 | [`canvas`](skills/canvas/) | 将分析、图表和交互式说明做成可独立打开的 HTML 页面。 |
+| [`excalidraw-whiteboard`](skills/excalidraw-whiteboard/) | 生成可编辑的手绘风格架构图、数据流图和技术流程图。可查看[示例预览](assets/excalidraw-whiteboard-example.png)或打开[原图](assets/excalidraw-whiteboard-example.excalidraw)。 |
 | [`notetaker`](skills/notetaker/) | 从音视频、PDF 或文本整理笔记。 |
 | [`paper`](skills/paper/) | 精读和复现学术论文，生成 Markdown 学习笔记或可运行的 Jupyter Notebook。 |
 | [`prompt-generator`](skills/prompt-generator/) | 根据需求编写或优化提示词，包括系统提示词和少样本示例。 |
@@ -61,6 +62,7 @@ my-skills/
 ├── claude-marketplace/plugins/my-skills -> ../..
 ├── skills/
 │   ├── canvas/
+│   ├── excalidraw-whiteboard/
 │   ├── notetaker/
 │   ├── paper/
 │   └── prompt-generator/

@@ -8,6 +8,7 @@
   "license": "UNLICENSED",
   "skills": [
     "./skills/canvas",
+    "./skills/excalidraw-whiteboard",
     "./skills/notetaker",
     "./skills/paper",
     "./skills/prompt-generator"

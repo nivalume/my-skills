@@ -1,0 +1,36 @@
+{
+  "background": "#fdfdfb",
+  "zones": [
+    {"id": "processing", "x": 56, "y": 157, "width": 1154, "height": 206, "fill": "#f5f8fc", "stroke": "#dce4ee"},
+    {"id": "failure", "x": 360, "y": 389, "width": 850, "height": 184, "fill": "#fffaf2", "stroke": "#eee1ca"}
+  ],
+  "nodes": [
+    {"id": "ingest", "label": "Ingest API", "x": 105, "y": 254, "width": 155, "height": 72, "fill": "#ffffff", "stroke": "#64748b"},
+    {"id": "queue", "label": "Job queue", "x": 395, "y": 254, "width": 155, "height": 72, "fill": "#e7f2ff", "stroke": "#3566a3"},
+    {"id": "worker", "label": "Worker", "x": 686, "y": 254, "width": 164, "height": 72, "fill": "#d1e5ff", "stroke": "#295891"},
+    {"id": "results", "label": "Result store", "x": 1003, "y": 254, "width": 158, "height": 72, "fill": "#e1f5e9", "stroke": "#397257"},
+    {"id": "dead-letter", "label": "Dead-letter queue", "x": 676, "y": 461, "width": 184, "height": 74, "fill": "#ffedcc", "stroke": "#9a591c", "fontSize": 18},
+    {"id": "operator", "label": "On-call\noperator", "shape": "ellipse", "x": 988, "y": 461, "width": 173, "height": 74, "fill": "#ffffff", "stroke": "#817265", "fontSize": 18}
+  ],
+  "edges": [
+    {"from": ["ingest", "east"], "to": ["queue", "west"]},
+    {"from": ["queue", "east"], "to": ["worker", "west"]},
+    {"from": ["worker", "east"], "to": ["results", "west"]},
+    {"from": ["worker", "north"], "to": ["queue", "north"], "via": [[768, 212], [472.5, 212]], "strokeStyle": "dashed", "stroke": "#3566a3"},
+    {"from": ["worker", "south"], "to": ["dead-letter", "north"], "stroke": "#946024"},
+    {"from": ["operator", "west"], "to": ["dead-letter", "east"], "stroke": "#75583d"}
+  ],
+  "texts": [
+    {"text": "How a background job runs", "x": 56, "y": 38, "fontSize": 43, "color": "#17243a"},
+    {"text": "A failed job re-enters the queue until its retry limit is reached.", "x": 59, "y": 96, "fontSize": 19, "color": "#475569"},
+    {"text": "Job processing", "x": 80, "y": 177, "fontSize": 23, "color": "#304a68"},
+    {"text": "retry after backoff", "x": 620, "y": 178, "fontSize": 19, "align": "center", "color": "#295891"},
+    {"text": "enqueue", "x": 328, "y": 253, "fontSize": 19, "align": "center", "color": "#475569"},
+    {"text": "deliver job", "x": 619, "y": 253, "fontSize": 19, "align": "center", "color": "#475569"},
+    {"text": "save result", "x": 927, "y": 253, "fontSize": 19, "align": "center", "color": "#475569"},
+    {"text": "Needs attention", "x": 387, "y": 410, "fontSize": 23, "color": "#7c4a24"},
+    {"text": "Failed job and last error\nare kept for diagnosis.", "x": 389, "y": 454, "fontSize": 20, "color": "#625145"},
+    {"text": "retries exhausted", "x": 791, "y": 407, "fontSize": 19, "color": "#83501b"},
+    {"text": "inspect", "x": 924, "y": 461, "fontSize": 19, "align": "center", "color": "#6b5545"}
+  ]
+}
